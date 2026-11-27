@@ -147,8 +147,8 @@ function isDateDisabled(date: DateValue) {
                 >
                   <span class="booking-service-icon"><Scissors class="size-4" /></span>
                   <span class="min-w-0">
-                    <span class="block truncate font-medium">{{ service.name }}</span>
-                    <span class="block text-xs font-normal text-muted-foreground">
+                    <span class="block truncate text-base font-medium leading-5">{{ service.name }}</span>
+                    <span class="block truncate text-[13px] leading-4 font-normal text-muted-foreground">
                       {{ t('common.minutes', { count: service.durationMinutes }) }}<span v-if="service.description"> · {{ service.description }}</span>
                     </span>
                   </span>
@@ -160,12 +160,12 @@ function isDateDisabled(date: DateValue) {
             </div>
 
             <div v-else>
-              <div class="booking-selected-service mb-4 flex items-center justify-between gap-3">
-                <div class="flex min-w-0 items-center gap-2">
+              <div class="booking-selected-service mb-4 flex w-full items-center justify-between gap-3 px-3 py-3">
+                <div class="flex min-w-0 flex-1 items-center gap-[10px]">
                   <span class="booking-service-icon"><Scissors class="size-4" /></span>
                   <span class="min-w-0">
-                    <span class="block truncate text-sm font-medium">{{ selectedService.name }}</span>
-                    <span class="block text-xs text-muted-foreground">{{ t('common.minutes', { count: selectedService.durationMinutes }) }}</span>
+                    <span class="block truncate text-base font-medium leading-5">{{ selectedService.name }}</span>
+                    <span class="block truncate text-[13px] leading-4 text-muted-foreground">{{ t('common.minutes', { count: selectedService.durationMinutes }) }}<span v-if="selectedService.description"> · {{ selectedService.description }}</span></span>
                   </span>
                 </div>
                 <Button variant="ghost" size="sm" class="shrink-0 px-2" @click="changeService">{{ t('booking.modify') }}</Button>
